@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voice Recognition</title>
+</head>
+<body>
+    <h1>Speech Recognition Test</h1>
+    <button id="start" onclick="startRecognition()">🎤 Start Recognition</button>
+    <button id="end" onclick="stopRecognition()">🛑 Stop Recognition</button>
+    <p id="output"></p>
+
+    <script>
+        var recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = 'en';
+        recognition.interimResults = false;
+        recognition.continuous = false;
+
+        recognition.onresult = function(event) {
+            document.getElementById("output").innerText = event.results[0][0].transcript;
+        };
+
+        recognition.onerror = function(event) {
+            document.getElementById("output").innerText = "Error: " + event.error;
+        };
+
+        function startRecognition() {
+            recognition.start();
+        }
+        function stopRecognition() {
+            recognition.stop();
+        }
+    </script>
+</body>
+</html>
